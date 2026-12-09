@@ -14,6 +14,7 @@ public class LibMeta
     public string Description { get; set; }
     public bool CanBeDisabled { get; set; }
     public bool IsDisabled { get; set; }
+    public bool IsLocal { get; set; }
     
     /// <summary>
     /// A semicolon (;) separated list of game executable names.
@@ -25,6 +26,14 @@ public class LibMeta
     public string MainBinary { get; set; }
     
     private const string URL = $"https://raw.githubusercontent.com/{Constants.LIBRARIES_INFO_REPO_OWNER}/{Constants.LIBRARIES_INFO_REPO}/main/{Constants.LIBRARIES_INFO_REPO_FILE_PATH}";
+    
+    public void MarkLocal()
+    {
+        GUID = Guid.NewGuid();
+        IsLocal = true;
+        Download = string.Empty;
+        CanBeDisabled = false;
+    }
     
     public static LibMeta ReadLibMeta(string yamlString)
     {

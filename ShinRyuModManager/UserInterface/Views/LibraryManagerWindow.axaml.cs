@@ -26,7 +26,11 @@ public partial class LibraryManagerWindow : Window
         
         try
         {
-            foreach (var meta in DownloadLibraryData())
+            var libMetas = DownloadLibraryData();
+            
+            libMetas.AddRange(LoadLocalLibraries(libMetas));
+            
+            foreach (var meta in libMetas)
             {
                 if (!string.IsNullOrEmpty(meta.TargetGames))
                 {
@@ -52,19 +56,7 @@ public partial class LibraryManagerWindow : Window
             
             Log.Fatal(ex, "Failed to fetch library data!");
             
-            var metaList = new List<LibMeta>();
-            
-            foreach (var dir in Directory.GetDirectories(GamePath.LibrariesPath))
-            {
-                var path = Path.Combine(dir, Constants.LIBRARIES_LIBMETA_FILE_NAME);
-                
-                if (!File.Exists(path))
-                    continue;
-                
-                var meta = YamlHelpers.DeserializeYamlFromPath<LibMeta>(path);
-                
-                metaList.Add(meta);
-            }
+            var metaList = LoadLocalLibraries();
             
             foreach (var meta in metaList)
             {
@@ -76,5 +68,40 @@ public partial class LibraryManagerWindow : Window
     private static List<LibMeta> DownloadLibraryData()
     {
         return LibMeta.Fetch();
+    }
+    
+    private static List<LibMeta> LoadLocalLibraries(List<LibMeta> existingMods = null)
+    {
+        var metaList = new List<LibMeta>();
+        
+        foreach (var dir in Directory.EnumerateDirectories(GamePath.LibrariesPath))
+        {
+            var path = Path.Combine(dir, Constants.LIBRARIES_LIBMETA_FILE_NAME);
+            
+            if (!File.Exists(path))
+                continue;
+            
+            var meta = YamlHelpers.DeserializeYamlFromPath<LibMeta>(path);
+            
+            if (existingMods is not null)
+            {
+                var modIds = existingMods.Select(x => x.GUID).ToHashSet();
+                
+                if (!modIds.Contains(meta.GUID))
+                {
+                    meta.MarkLocal();
+                    
+                    metaList.Add(meta);
+                }
+                
+                continue;
+            }
+            
+            meta.MarkLocal();
+            
+            metaList.Add(meta);
+        }
+        
+        return metaList;
     }
 }

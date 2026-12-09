@@ -10,6 +10,8 @@
 * Stage profile support (.par only) for Yakuza 5
 * Reworked Mod List for better maintainability
   * Thanks Aura39
+* Local libraries now appear in Library Manager
+  * No controls for local libs, currently
 ---
 
 > ### **%{color:orange} Version 5.0.5 %** ###

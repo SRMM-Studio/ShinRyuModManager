@@ -10,6 +10,8 @@ namespace ShinRyuModManager.UserInterface.UserControls;
 public partial class LibraryDisplayControl : UserControl
 {
     private readonly LibMeta _meta;
+    private readonly LibraryDisplayControlViewModel _viewModel;
+    
     private LibMeta _localMeta;
     private bool _isLibraryInstalled;
     private bool _isLibraryEnabled;
@@ -23,7 +25,8 @@ public partial class LibraryDisplayControl : UserControl
     
     public LibraryDisplayControl(LibMeta meta) : this()
     {
-        DataContext = new LibraryDisplayControlViewModel(meta);
+        _viewModel = new LibraryDisplayControlViewModel(meta);
+        DataContext = _viewModel;
         
         _meta = meta;
         
@@ -38,9 +41,6 @@ public partial class LibraryDisplayControl : UserControl
     
     private void CompareToLocalInstallation()
     {
-        if (DataContext is not LibraryDisplayControlViewModel viewModel)
-            return;
-        
         var dirPath = Path.Combine(GamePath.LIBRARIES, _meta.GUID.ToString());
         var metaPath = Path.Combine(dirPath, Constants.LIBRARIES_LIBMETA_FILE_NAME);
         
@@ -55,7 +55,12 @@ public partial class LibraryDisplayControl : UserControl
             _isLibraryUpdateAvailable = Utils.CompareVersionIsHigher(_meta.Version, _localMeta.Version);
             
             if (_isLibraryUpdateAvailable)
-                viewModel.Version = $"{_meta.Version} (Installed: {_localMeta.Version})";
+                _viewModel.Version = $"{_meta.Version} (Installed: {_localMeta.Version})";
+        }
+        else if (_meta.IsLocal)
+        {
+            _isLibraryInstalled = true;
+            _isLibraryEnabled = true;
         }
         else
         {
@@ -65,44 +70,44 @@ public partial class LibraryDisplayControl : UserControl
     
     private void UpdateButtonVisibility()
     {
-        if (DataContext is not LibraryDisplayControlViewModel viewModel)
-            return;
-        
-        viewModel.EnableBtnVisibility = false;
-        viewModel.DisableBtnVisibility = false;
-        viewModel.InstallBtnVisibility = false;
-        viewModel.UninstallBtnVisibility = false;
-        viewModel.UpdateBtnVisibility = false;
-        viewModel.SourceBtnVisibility = false;
+        _viewModel.EnableBtnVisibility = false;
+        _viewModel.DisableBtnVisibility = false;
+        _viewModel.InstallBtnVisibility = false;
+        _viewModel.UninstallBtnVisibility = false;
+        _viewModel.UpdateBtnVisibility = false;
+        _viewModel.SourceBtnVisibility = false;
         
         if (_isLibraryInstalled)
         {
-            viewModel.UninstallBtnVisibility = true;
+            if (!_meta.IsLocal)
+            {
+                _viewModel.UninstallBtnVisibility = true;
+            }
             
             if (_isLibraryUpdateAvailable)
             {
-                viewModel.UpdateBtnVisibility = true;
+                _viewModel.UpdateBtnVisibility = true;
             }
             
             if (_isLibraryEnabled)
             {
                 if (_meta.CanBeDisabled)
-                    viewModel.DisableBtnVisibility = true;
+                    _viewModel.DisableBtnVisibility = true;
             }
             else
             {
-                viewModel.EnableBtnVisibility = true;
+                _viewModel.EnableBtnVisibility = true;
             }
         }
         else
         {
-            viewModel.InstallBtnVisibility = true;
+            _viewModel.InstallBtnVisibility = true;
         }
         
-        if (!string.IsNullOrEmpty(_meta.Source) && _meta.Source.StartsWith("http"))
+        if (!_meta.IsLocal && !string.IsNullOrEmpty(_meta.Source) && _meta.Source.StartsWith("http"))
         {
-            viewModel.SourceBtnVisibility = true;
-            viewModel.SourceLink = _meta.Source;
+            _viewModel.SourceBtnVisibility = true;
+            _viewModel.SourceLink = _meta.Source;
         }
     }
     
@@ -110,6 +115,9 @@ public partial class LibraryDisplayControl : UserControl
     {
         try
         {
+            if (_meta.IsLocal)
+                return;
+            
             await Program.InstallLibraryAsync(_meta.GUID.ToString());
             
             RefreshComponent();
@@ -125,6 +133,9 @@ public partial class LibraryDisplayControl : UserControl
     
     private void Uninstall_OnClick(object sender, RoutedEventArgs e)
     {
+        if (!_meta.IsLocal)
+            return;
+        
         var path = Path.Combine(GamePath.LIBRARIES, _meta.GUID.ToString());
         
         if (!Directory.Exists(path))
