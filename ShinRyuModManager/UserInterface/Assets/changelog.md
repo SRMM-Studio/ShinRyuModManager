@@ -12,6 +12,7 @@
   * Thanks Aura39
 * Local libraries now appear in Library Manager
   * No controls for local libs, currently
+* Added UI for editing the .ini in SRMM
 ---
 
 > ### **%{color:orange} Version 5.0.5 %** ###
