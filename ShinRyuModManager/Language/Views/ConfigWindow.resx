@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Parless_ParlessEnabled_Title" xml:space="preserve">
+        <value>Parless Enabled</value>
+    </data>
+    <data name="Parless_ParlessEnabled_Desc" xml:space="preserve">
+        <value>Global switch for Parless. Disable to disable everything.</value>
+    </data>
+    <data name="Parless_TempDisabled_Title" xml:space="preserve">
+        <value>Temp Disabled</value>
+    </data>
+    <data name="Parless_TempDisabled_Desc" xml:space="preserve">
+        <value>Temporarily disables Parless for one run only.</value>
+    </data>
+    <data name="Overrides_LooseFiles_Title" xml:space="preserve">
+        <value>Loose Files Enabled</value>
+    </data>
+    <data name="Overrides_LooseFiles_Desc" xml:space="preserve">
+        <value>Allows loading files from .parless paths.</value>
+    </data>
+    <data name="Overrides_ModsEnabled_Title" xml:space="preserve">
+        <value>Mods Enabled</value>
+    </data>
+    <data name="Overrides_ModsEnabled_Desc" xml:space="preserve">
+        <value>Allows loading files from the /mods/ directory.</value>
+    </data>
+    <data name="Overrides_RebuildMlo_Title" xml:space="preserve">
+        <value>Rebuild MLO</value>
+    </data>
+    <data name="Overrides_RebuildMlo_Desc" xml:space="preserve">
+        <value>Optional QOL feature to help you avoid having to re-run the mod manager every time.</value>
+    </data>
+    <data name="Overrides_Locale_Title" xml:space="preserve">
+        <value>Locale</value>
+    </data>
+    <data name="Overrides_Locale_Desc" xml:space="preserve">
+        <value>Changes the file paths of localized pars to match the current locale. Only needed if you're running a non-English version of the game.</value>
+    </data>
+    <data name="ModManager_VerboseLogs_Title" xml:space="preserve">
+        <value>Verbose Logs</value>
+    </data>
+    <data name="ModManager_VerboseLogs_Desc" xml:space="preserve">
+        <value>Print additional info, including all file paths that get added to the MLO.</value>
+    </data>
+    <data name="ModManager_ShowWarnings_Title" xml:space="preserve">
+        <value>Show Warnings</value>
+    </data>
+    <data name="ModManager_ShowWarnings_Desc" xml:space="preserve">
+        <value>Show warnings whenever a mod was possibly not extracted correctly.</value>
+    </data>
+    <data name="ModManager_ExternalMods_Title" xml:space="preserve">
+        <value>Load External Mods</value>
+    </data>
+    <data name="ModManager_ExternalMods_Desc" xml:space="preserve">
+        <value>Only load mods from the /mods/_externalMods/ directory, and ignore the load order file. That directory will be created automatically by external mod managers.</value>
+    </data>
+    <data name="Logs_LogMods_Title" xml:space="preserve">
+        <value>Log Mods</value>
+    </data>
+    <data name="Logs_LogMods_Desc" xml:space="preserve">
+        <value>Write file paths for mods that get loaded into modOverrides.txt</value>
+    </data>
+    <data name="Logs_LogParless_Title" xml:space="preserve">
+        <value>Log Parless</value>
+    </data>
+    <data name="Logs_LogParless_Desc" xml:space="preserve">
+        <value>Write file paths for .parless paths that get loaded into parlessOverrides.txt</value>
+    </data>
+    <data name="Logs_LogAll_Title" xml:space="preserve">
+        <value>Log All</value>
+    </data>
+    <data name="Logs_LogAll_Desc" xml:space="preserve">
+        <value>Write file paths for every file that gets loaded into allFilepaths.txt</value>
+    </data>
+    <data name="Logs_IgnoreNonPaths_Title" xml:space="preserve">
+        <value>Ignore Non-Paths</value>
+    </data>
+    <data name="Logs_IgnoreNonPaths_Desc" xml:space="preserve">
+        <value>Do not log any strings that are not proper file paths</value>
+    </data>
+    <data name="Debug_Console_Title" xml:space="preserve">
+        <value>Debug Console</value>
+    </data>
+    <data name="Debug_Console_Desc" xml:space="preserve">
+        <value>Enable the debugging console.</value>
+    </data>
+    <data name="Debug_Reloading_Title" xml:space="preserve">
+        <value>Enable Reloading</value>
+    </data>
+    <data name="Debug_Reloading_Desc" xml:space="preserve">
+        <value>Enables reloading mod files by pressing CTRL+ALT+R</value>
+    </data>
+    <data name="Debug_VF5FSSupport_Title" xml:space="preserve">
+        <value>VF5FS Arcade Support</value>
+    </data>
+    <data name="Debug_VF5FSSupport_Desc" xml:space="preserve">
+        <value>Enable modding Virtua Fighter 5 Final Showdown on Yakuza games who have it on their arcade.</value>
+    </data>
+    <data name="Btn_Reset" xml:space="preserve">
+        <value>Reset to Defaults</value>
+    </data>
+    <data name="Btn_Revert" xml:space="preserve">
+        <value>Revert</value>
+    </data>
+    <data name="Btn_Save" xml:space="preserve">
+        <value>Save</value>
+    </data>
+</root>

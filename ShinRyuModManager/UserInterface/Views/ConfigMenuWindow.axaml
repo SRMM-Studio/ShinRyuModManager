@@ -1,0 +1,293 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="950" d:DesignHeight="600"
+        xmlns:vm="using:ShinRyuModManager.UserInterface.ViewModels"
+        xmlns:lang="using:ShinRyuModManager.Language.Views"
+        x:Class="ShinRyuModManager.UserInterface.Views.ConfigMenuWindow"
+        x:DataType="vm:ConfigMenuViewModel"
+        Icon="/UserInterface/Assets/Icons/SRMM_icon.ico"
+        Title="Config"
+        Width="950" Height="600"
+        Background="#FF373535" 
+        Foreground="White"
+        CanResize="False">
+    
+    <!-- Stylesheet -->
+    <Window.Styles>
+        <Style Selector="TextBlock.SectionHeader">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.SettingDesc">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Window.Styles>
+    
+    <Grid RowDefinitions="*,Auto" ColumnDefinitions="200,*">
+            
+            <!-- Left Nav -->
+            <ListBox x:Name="NavList" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"
+                     BorderBrush="#FF4A4848"
+                     BorderThickness="0,0,1,0"
+                     SelectionChanged="OnNavSelectionChanged">
+                <ListBoxItem Tag="ParlessHeader">Parless</ListBoxItem>
+                <ListBoxItem Tag="OverridesHeader">Overrides</ListBoxItem>
+                <ListBoxItem Tag="ModManagerHeader">Mod Manager</ListBoxItem>
+                <ListBoxItem Tag="LogsHeader">Logs</ListBoxItem>
+                <ListBoxItem Tag="DebugHeader">Debug</ListBoxItem>
+            </ListBox>
+            
+            <!-- Options -->
+            <ScrollViewer x:Name="SettingsScroll" Grid.Row="0" Grid.Column="1"
+                          ScrollChanged="OnSettingsScrollChanged">
+                
+                <StackPanel x:Name="SectionsHost" Spacing="32" Margin="16,16,16,400">
+                    
+                    <!-- Parless -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="ParlessHeader" Text="Parless" Classes="SectionHeader" />
+                        <Separator />
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Parless_ParlessEnabled_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Parless_ParlessEnabled_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding Draft.Parless.ParlessEnabled}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Parless_TempDisabled_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Parless_TempDisabled_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding Draft.Parless.TempDisabled}"/>
+                        </Grid>
+                    </StackPanel>
+                    
+                    <!-- Overrides -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="OverridesHeader" Text="Overrides" Classes="SectionHeader" />
+                        <Separator />
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_LooseFiles_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_LooseFiles_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding Draft.Overrides.LooseFilesEnabled}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_ModsEnabled_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_ModsEnabled_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding Draft.Overrides.ModsEnabled}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_RebuildMlo_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_RebuildMlo_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding Draft.Overrides.RebuildMlo}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_Locale_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Overrides_Locale_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <ComboBox Grid.Column="1" Width="160"
+                                      ItemsSource="{Binding Locales}"
+                                      SelectedItem="{Binding Draft.Overrides.Locale}"/>
+                        </Grid>
+                    </StackPanel>
+                    
+                    <!-- Mod Manager -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="ModManagerHeader" Text="Mod Manager" Classes="SectionHeader" />
+                        <Separator />
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_VerboseLogs_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_VerboseLogs_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.ModManager.Verbose}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_ShowWarnings_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_ShowWarnings_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.ModManager.ShowWarnings}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_ExternalMods_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.ModManager_ExternalMods_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.ModManager.LoadExternalModsOnly}"/>
+                        </Grid>
+                    </StackPanel>
+                    
+                    <!-- Logs -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="LogsHeader" Text="Logs" Classes="SectionHeader" />
+                        <Separator />
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogMods_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogMods_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Logs.LogMods}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogParless_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogParless_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Logs.LogParless}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogAll_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_LogAll_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Logs.LogAll}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_IgnoreNonPaths_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Logs_IgnoreNonPaths_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Logs.IgnoreNonPaths}"/>
+                        </Grid>
+                    </StackPanel>
+                    
+                    <!-- Debug -->
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="DebugHeader" Text="Debug" Classes="SectionHeader" />
+                        <Separator />
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_Console_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_Console_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Debug.ConsoleEnabled}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_Reloading_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_Reloading_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Debug.ReloadingEnabled}"/>
+                        </Grid>
+                        
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_VF5FSSupport_Title}"
+                                           Padding="0, 0, 0, 5" />
+                                <TextBlock Text="{x:Static lang:ConfigWindow.Debug_VF5FSSupport_Desc}"
+                                           Classes="SettingDesc" />
+                            </StackPanel>
+                            
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding Draft.Debug.V5FSArcadeSupport}"/>
+                        </Grid>
+                    </StackPanel>
+                    
+                </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Action Bar -->
+            <Border Grid.Row="1" Grid.Column="1"
+                    BorderBrush="#FF4A4848" BorderThickness="0,1,0,0"
+                    Padding="12">
+                <StackPanel Orientation="Horizontal" Spacing="8"
+                            HorizontalAlignment="Right">
+                    <Button Content="{x:Static lang:ConfigWindow.Btn_Reset}"
+                            Command="{Binding ResetCommand}" />
+                    <Button Content="{x:Static lang:ConfigWindow.Btn_Revert}"
+                            Command="{Binding RevertCommand}" />
+                    <Button Content="{x:Static lang:ConfigWindow.Btn_Save}"
+                            Command="{Binding SaveCommand}" />
+                </StackPanel>
+            </Border>
+            
+        </Grid>
+        
+</Window>

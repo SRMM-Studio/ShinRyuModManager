@@ -207,6 +207,9 @@
                 <!--<MenuItem Name="CheckUpdates" Header="{x:Static lang:MainWindow.Menu_CheckUpdates}" />-->
                 <MenuItem Name="ViewLogs" Header="{x:Static lang:MainWindow.Menu_ViewLogs}"
                           Click="ViewLogs_OnClick"/>
+                <!-- TODO: Update to use language manager -->
+                <MenuItem Name="Config" Header="Config"
+                          Click="Config_OnClick"/>
             </MenuItem>
         </Menu>
         

@@ -56,7 +56,8 @@
             </HyperlinkButton>
         </TextBlock>
         <TextBlock Margin="20, 0" Text="{Binding Version}" />
-        <TextBlock Margin="0, 40, 0, 0" FontSize="16" Foreground="#f59b42" Text="{x:Static lang:About.Text_Credits}" />
+        <TextBlock Margin="0, 40, 0, 0" FontSize="16" Foreground="#f59b42"
+                   Text="{x:Static lang:AboutWindow.Text_Credits}" />
         <TextBlock Margin="15" Text="{Binding CreditsText}" />
     </StackPanel>
         

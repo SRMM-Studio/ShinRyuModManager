@@ -119,6 +119,11 @@ public static class ConfigManager
         return IniMapper.Load(IniMapper.ToIni(Current));
     }
     
+    public static bool IsDifferentFromCurrent(ParlessConfig config)
+    {
+        return Normalize(IniMapper.ToIni(config).ToString()) != Normalize(IniMapper.ToIni(Current).ToString());
+    }
+    
     private static void Migrate(ParlessConfig config, int oldVersion)
     {
         // Update if ini version is old

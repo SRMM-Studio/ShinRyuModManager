@@ -3,7 +3,6 @@
              xmlns:local="using:ShinRyuModManager.UserInterface"
              x:Class="ShinRyuModManager.UserInterface.App"
              RequestedThemeVariant="Dark">
-    <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.Resources>
         <Color x:Key="SystemAccentColor">#FFD41F1F</Color>

@@ -596,6 +596,11 @@ public partial class MainWindow : Window
         // Acts separate, like a real terminal
         CreateOrActivateWindow<LogWindow>(owned: false);
     }
+    
+    private void Config_OnClick(object sender, RoutedEventArgs e)
+    {
+        CreateOrActivateWindow<ConfigMenuWindow>();
+    }
 
     private async void MetaEditEnable_OnClick(object sender, RoutedEventArgs e)
     {
