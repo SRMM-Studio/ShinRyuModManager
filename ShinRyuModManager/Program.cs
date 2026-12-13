@@ -125,6 +125,13 @@ public static class Program
                               -s, --silent     removes prompts.
                               -h, --help       show this message and exit.
                               -r, --run        run the game after the program finishes.
+                              --list-mods      list mods in load order (lowest priority first) and exit.
+                              --order <mods>   set load order, lowest priority first, as a
+                                               pipe-separated list: --order "Base Mod|Head Pack".
+                                               Mods not named keep their relative order after
+                                               the named mods. Saved to ModList.ml.
+                              --priority <mod> move one mod to highest priority. Saved to ModList.ml.
+                              --no-generate    save/list only; do not generate the MLO.
                             """);
             
             return;
@@ -135,7 +142,51 @@ public static class Program
             _isSilent = true;
         }
         
-        RunGeneration(PreRun().Where(x => x.Enabled).ToList());
+        var mods = PreRun();
+        var orderChanged = false;
+        
+        if (TryGetOptionValue(list, "--order", out var orderValue))
+        {
+            if (!TryApplyOrder(mods, orderValue))
+            {
+                await Log.CloseAndFlushAsync();
+                return;
+            }
+            
+            orderChanged = true;
+        }
+        
+        if (TryGetOptionValue(list, "--priority", out var priorityMod))
+        {
+            if (!TryMoveToHighestPriority(mods, priorityMod))
+            {
+                await Log.CloseAndFlushAsync();
+                return;
+            }
+            
+            orderChanged = true;
+        }
+        
+        if (orderChanged)
+        {
+            SaveModList(mods);
+            Log.Information("Saved mod load order to {ModList}.", Constants.MOD_LIST);
+        }
+        
+        if (list.Contains("--list-mods"))
+        {
+            PrintModOrder(mods);
+            
+            // --list-mods is an inspection command; combine it with
+            // --order/--priority to save a new order without generating.
+            await Log.CloseAndFlushAsync();
+            return;
+        }
+        
+        if (!list.Contains("--no-generate"))
+        {
+            RunGeneration(mods.Where(x => x.Enabled).ToList());
+        }
         
         PostRun();
         
@@ -163,6 +214,93 @@ public static class Program
             {
                 Log.Error("The game can't be launched. Please launch manually.");
             }
+        }
+    }
+    
+    private static bool TryGetOptionValue(List<string> args, string option, out string value)
+    {
+        value = string.Empty;
+        
+        var index = args.IndexOf(option);
+        
+        if (index < 0)
+            return false;
+        
+        if (index + 1 >= args.Count || args[index + 1].StartsWith("--", StringComparison.Ordinal))
+        {
+            Log.Error("Option {Option} requires a value.", option);
+            value = null;
+            return true;
+        }
+        
+        value = args[index + 1];
+        return true;
+    }
+    
+    private static ModInfo FindMod(List<ModInfo> mods, string name)
+    {
+        return mods.FirstOrDefault(x =>
+            string.Equals(x.Name, name, StringComparison.InvariantCultureIgnoreCase));
+    }
+    
+    private static bool TryApplyOrder(List<ModInfo> mods, string orderValue)
+    {
+        if (string.IsNullOrWhiteSpace(orderValue))
+            return false;
+        
+        var ordered = new List<ModInfo>();
+        
+        foreach (var name in orderValue.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var mod = FindMod(mods, name);
+            
+            if (mod == null)
+            {
+                Log.Error("Unknown mod in --order: {ModName}. Run --list-mods to see installed mods.", name);
+                return false;
+            }
+            
+            if (!ordered.Contains(mod))
+                ordered.Add(mod);
+        }
+        
+        // Mods the user did not name keep their relative order and are
+        // appended after the named mods (higher priority).
+        ordered.AddRange(mods.Where(x => !ordered.Contains(x)));
+        
+        mods.Clear();
+        mods.AddRange(ordered);
+        return true;
+    }
+    
+    private static bool TryMoveToHighestPriority(List<ModInfo> mods, string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return false;
+        
+        var mod = FindMod(mods, name);
+        
+        if (mod == null)
+        {
+            Log.Error("Unknown mod in --priority: {ModName}. Run --list-mods to see installed mods.", name);
+            return false;
+        }
+        
+        // The last mod in the list has the highest priority; Generator
+        // processes the list in reverse so its files win shared paths.
+        mods.Remove(mod);
+        mods.Add(mod);
+        return true;
+    }
+    
+    private static void PrintModOrder(List<ModInfo> mods)
+    {
+        Log.Information("Mod load order (lowest priority first, highest priority last):");
+        
+        for (var i = 0; i < mods.Count; i++)
+        {
+            Log.Information("    {Index}. [{State}] {ModName}", i + 1,
+                mods[i].Enabled ? "enabled" : "disabled", mods[i].Name);
         }
     }
     
@@ -427,7 +565,12 @@ public static class Program
     {
         var mods = new List<ModInfo>();
         
-        foreach (var dir in Directory.EnumerateDirectories(GamePath.ModsPath))
+        // Sort explicitly: directory enumeration order is filesystem
+        // dependent, and list position decides priority for mods that
+        // have not been saved to ModList.ml yet.
+        foreach (var dir in Directory.EnumerateDirectories(GamePath.ModsPath)
+                     .OrderBy(x => Path.GetFileName(x.TrimEnd(Path.DirectorySeparatorChar)),
+                         StringComparer.InvariantCultureIgnoreCase))
         {
             var modPath = Path.GetFileName(dir.TrimEnd(Path.DirectorySeparatorChar));
             
