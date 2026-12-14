@@ -25,7 +25,7 @@ All of the mod manager [releases](../../releases) include Parless and all necess
 
 #### Linux
 ```sh
-$ ./ShinRyuModManager-CE --cli
+$ ./ShinRyuModManager --cli
 ```
 
 # Building
