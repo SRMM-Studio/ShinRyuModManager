@@ -15,7 +15,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         
         <!-- Versioning -->
-        <AssemblyVersion>5.0.6</AssemblyVersion>
+        <AssemblyVersion>5.1.0</AssemblyVersion>
         <VersionPrefix>$(AssemblyVersion)</VersionPrefix>
         <AssemblyTitle>ShinRyuModManager</AssemblyTitle>
         <Company>SRMM Studio</Company>
@@ -104,6 +104,15 @@
 
     <ItemGroup Condition="'$(SelfContained)' == 'false'">
       <None Update="BuildAssets\README" Link="README" CopyToOutputDirectory="Always" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Language\Views\AboutWindow.Designer.cs">
+        <DependentUpon>AboutWindow.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Language\Views\ConfigWindow.Designer.cs">
+        <DependentUpon>ConfigWindow.resx</DependentUpon>
+      </Compile>
     </ItemGroup>
 
 </Project>

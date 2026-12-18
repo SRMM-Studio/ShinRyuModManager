@@ -1,13 +1,14 @@
-> ### **%{color:gold} Version 5.0.6 %** ###
+> ### **%{color:gold} Version 5.1.0 %** ###
 * Added support for installing mods with drag-and-drop
 * Added support for viewing logs in a console via Help -> View Logs
 * Fixed issues with SRMM looking wrong on light vs dark theme
+* Better error handling for libraries
 * Added ability to delete selected mods with right-click
 * Added jingle on MLO generation success
 * Shader file support
   * Yakuza 0 & Director's Cut
   * Kiwami 1 & Remastered
-* Stage profile support (.par only) for Yakuza 5
+* Super experimental profile.par support (.par only) for Yakuza 5
 * Reworked Mod List for better maintainability
   * Thanks Aura39
 * Local libraries now appear in Library Manager
