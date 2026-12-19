@@ -22,6 +22,8 @@ public partial class DllSearchHardening
         "xinput1_1", "xinput1_2", "xinput1_3", "xinput1_4", "xinput9_1_0", "xinputuap"
     };
     
+    private static readonly string[] SkippedAssemblyPrefixes = ["SoundFlow"];
+    
     private const int LOAD_LIBRARY_SEARCH_SYSTEM32 = 0x00000800;
     
     [ModuleInitializer]
@@ -45,6 +47,11 @@ public partial class DllSearchHardening
     
     private static void Hook(Assembly assembly)
     {
+        var name = assembly.GetName().Name;
+        
+        if (name is null || SkippedAssemblyPrefixes.Any(x => name.StartsWith(x, StringComparison.OrdinalIgnoreCase)))
+            return;
+        
         try
         {
             NativeLibrary.SetDllImportResolver(assembly, Resolve);

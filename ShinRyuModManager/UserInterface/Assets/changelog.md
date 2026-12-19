@@ -1,4 +1,8 @@
-> ### **%{color:gold} Version 5.1.0 %** ###
+> ### **%{color:gold} Version 5.1.1 %** ###
+* Fixed a crashed relating to the jingle
+---
+
+> ### **%{color:oreange} Version 5.1.0 %** ###
 * Added support for installing mods with drag-and-drop
 * Added support for viewing logs in a console via Help -> View Logs
 * Fixed issues with SRMM looking wrong on light vs dark theme
